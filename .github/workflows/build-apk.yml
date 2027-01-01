@@ -16,11 +16,11 @@ jobs:
           unzip -o ./*.zip && . ./app.env && echo "APK=$APK" >> "$GITHUB_ENV"
           mkdir www && cp app.html www/index.html
           npm init -y
-          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
+          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/local-notifications@7
           npx cap init "$APP_NAME" "$APP_ID" --web-dir www
           npx cap add android
-          if [ -f logo.jpg ]; then
           sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick
+          if [ -f logo.jpg ]; then
             res=android/app/src/main/res
             rm -rf $res/mipmap-anydpi-v26
             for d in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
